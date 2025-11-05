@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Estación Meteorológica Online</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: linear-gradient(180deg, #aee1f9, #ffffff);
+      padding: 30px;
+    }
+    h1 { color: #004466; }
+    .card {
+      display: inline-block;
+      background: #fff;
+      padding: 20px;
+      margin: 15px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      width: 250px;
+    }
+    .value {
+      font-size: 2em;
+      color: #0077aa;
+    }
+  </style>
+</head>
+<body>
+  <h1>🌤️ Estación Meteorológica Online</h1>
+  <div class="card">
+    <h3>Temperatura</h3>
+    <div class="value" id="temp">-- °C</div>
+  </div>
+  <div class="card">
+    <h3>Humedad</h3>
+    <div class="value" id="hum">-- %</div>
+  </div>
+  <div class="card">
+    <h3>Viento</h3>
+    <div class="value" id="wind">-- km/h</div>
+  </div>
+  <div class="card">
+    <h3>Rayos UV</h3>
+    <div class="value" id="uv">--</div>
+  </div>
+
+  <script>
+    const channelID = "3147535"; // 
+    const url = `https://api.thingspeak.com/channels/${channelID}/feeds/last.json`;
+
+    async function actualizarDatos() {
+      const res = await fetch(url);
+      const data = await res.json();
+
+      document.getElementById("temp").innerText = `${parseFloat(data.field1).toFixed(1)} °C`;
+      document.getElementById("hum").innerText  = `${parseFloat(data.field2).toFixed(1)} %`;
+      document.getElementById("wind").innerText = `${parseFloat(data.field3).toFixed(1)} km/h`;
+      document.getElementById("uv").innerText   = `${parseFloat(data.field4).toFixed(1)}`;
+    }
+
+    setInterval(actualizarDatos, 10000); // cada 10 s
+    actualizarDatos();
+  </script>
+</body>
+</html>
